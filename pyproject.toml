@@ -1,0 +1,4 @@
+[project]
+name = "zoxod"
+version = "0.1.0"
+description = "zoxod: compact sql utility for page freelist (python)"
