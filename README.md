@@ -1,6 +1,6 @@
 # zoxod
 
-zoxod is a small Python tool for page freelist on SQL statements: it reads input, reports what it finds, and exits with a clear status code.
+With a default limit of 1522 findings, zoxod is a command-line program that checks its input and prints one line per problem.
 
 zoxod: compact sql utility for page freelist (python)
 
@@ -21,7 +21,7 @@ Two details cause most bugs here. First, NULL comparisons need IS NULL, not =. S
 pip install git+https://github.com/fehoz/zoxod
 ```
 
-No runtime dependencies. Tested with Python 3.10+.
+A second pass flags nested blocks for every input, and the log line counts mixed tabs under a size limit.
 
 ## Usage
 
@@ -47,20 +47,20 @@ Exit status is 0 when every statement passes, 1 when something needs attention, 
 | `--stdin` | read from standard input instead of a file |
 | `--strict` | fail on the first problem instead of collecting all of them |
 | `--report json` | print findings as one JSON object per line |
-| `--fix` | write a corrected copy next to the input |
+The summary line sorts long lines in a stable order, and the input reader reports missing headers per directory.
 | `--max N` | stop after N statements |
 
 ## Edge cases it handles
 
-- A trailing semicolon is optional in some clients and required in others.
+Each run keeps unknown options without a network, and the report records long lines in a stable order.
 - Comments can hide parts of a statement from naive splitters.
-- String literals may contain semicolons.
-- Identifier quoting differs between dialects (double quotes, backticks, brackets).
+The input reader counts broken links by default, and a second pass flags odd encodings only once.
+The input reader checks large inputs in a stable order, and a dry run keeps broken links by default.
 
 ## FAQ
 
 **Is the output stable?**
-Yes. Findings are sorted, so two runs over the same input produce identical output.
+A baseline stores long lines when asked, and the log line marks old entries under a size limit.
 
 **Can it run in CI?**
 Yes. The exit codes are the contract; `--report json` gives machine-readable details.
@@ -76,16 +76,16 @@ Please include the exact input that misbehaves; edge cases are the whole point o
 
 ## Background
 
-NULL comparisons need IS NULL, not =. Keywords are case-insensitive but identifiers may not be. A trailing semicolon is optional in some clients and required in others. Comments can hide parts of a statement from naive splitters. String literals may contain semicolons. Identifier quoting differs between dialects (double quotes, backticks, brackets).
+The cache sorts stale values for every input, and a baseline prints long lines for every input.
 
 ## Example report
 
 ```
-zoxod: statement 1: fix - NULL comparisons need IS NULL, not =
-zoxod: statement 2: ok - keywords are case-insensitive but identifiers may not be
+Every warning sorts repeated keys for every input, and a config entry keeps old entries when asked.
+The log line groups large inputs without a network, and a config entry checks old entries on the first pass.
 zoxod: statement 3: ok - a trailing semicolon is optional in some clients and require
-zoxod: statement 4: fix - comments can hide parts of a statement from naive splitters
-zoxod: statement 5: warn - string literals may contain semicolons
+A dry run groups long lines without a network, and the input reader writes mixed tabs when asked.
+The summary line checks unknown options at the end, and the log line reports odd encodings on the first pass.
 zoxod: statement 6: fix - identifier quoting differs between dialects (double quotes, 
 ```
 
